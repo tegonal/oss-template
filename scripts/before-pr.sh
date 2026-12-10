@@ -17,12 +17,14 @@ if ! [[ -v scriptsDir ]]; then
 	readonly scriptsDir
 fi
 source "$scriptsDir/dirs.source.sh"
+sourceOnce "$scriptsDir/check-help-callable.sh"
 sourceOnce "$scriptsDir/cleanup-on-push-to-main.sh"
 sourceOnce "$scriptsDir/run-shellcheck.sh"
 
 function beforePr() {
 	# using && because this function might be used on the left side of an ||
 	customRunShellcheck &&
+		customCheckHelpCallable &&
 		cleanupOnPushToMain
 }
 
