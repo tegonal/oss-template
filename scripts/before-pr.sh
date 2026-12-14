@@ -23,6 +23,7 @@ sourceOnce "$scriptsDir/run-shellcheck.sh"
 
 function beforePr() {
 	# using && because this function might be used on the left side of an ||
+	# this way we still have fail fast behaviour and don't mask/hide a non-zero exit code
 	cleanupOnPushToMain && echo " " &&
 		customRunShellcheck && echo " " &&
 		customCheckHelpCallable
