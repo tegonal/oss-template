@@ -9,7 +9,7 @@
 #                                         Version: v0.1.0-SNAPSHOT
 ###################################
 set -euo pipefail
-shopt -s inherit_errexit || { echo >&2 "please update to bash 5, see errors above" && exit 1; }
+shopt -s inherit_errexit || { echo >&2 "ERROR: inherit_errexit requires bash version >=4.4" && exit 1; }
 unset CDPATH
 
 if ! [[ -v scriptsDir ]]; then
@@ -23,9 +23,9 @@ sourceOnce "$scriptsDir/run-shellcheck.sh"
 
 function beforePr() {
 	# using && because this function might be used on the left side of an ||
-	customRunShellcheck &&
-		customCheckHelpCallable &&
-		cleanupOnPushToMain
+	cleanupOnPushToMain && echo " " &&
+		customRunShellcheck && echo " " &&
+		customCheckHelpCallable
 }
 
 ${__SOURCED__:+return}
